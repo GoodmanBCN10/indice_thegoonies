@@ -295,9 +295,16 @@ def enrich_item(item: dict, matcher: TitleDBMatcher) -> dict:
     pretty_title = prettify_raw_title(raw_title)
 
     # Determine category type (BASE, SWITCH2, MOD, UPDATE, DLC)
+    # Solo catalogar como SWITCH2 los ports explícitos de Switch 2 indicados
+    SWITCH2_PORTS_WHITELIST = (
+        "pokopia",
+        "donkey kong bananza",
+        "mario tennis fever",
+    )
     low_title = pretty_title.lower()
+    low_title_norm = _strip_accents(pretty_title).lower()
     low_desc = desc_html.lower()
-    if "switch 2" in low_title or "port para switch 1" in low_title:
+    if any(sw2_key in low_title_norm for sw2_key in SWITCH2_PORTS_WHITELIST):
         cat_type = "SWITCH2"
     elif re.search(r"\b(mod|plantillas|traduccion|español mod)\b", low_title):
         cat_type = "MOD"
