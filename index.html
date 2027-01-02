@@ -1723,19 +1723,19 @@
         <!-- ================= VIEW 2: PACK THE GOONIES OS ================= -->
         <section id="view-os" class="view-section">
             <div class="showcase-hero">
-                <div class="showcase-tag">🏴‍☠️ Custom Firmware Oficial</div>
+                <div class="showcase-tag" data-i18n="osTag">🏴‍☠️ Custom Firmware Oficial</div>
                 <h2>Pack The Goonies OS CFW</h2>
-                <p class="lead">
+                <p class="lead" data-i18n-html="osLead">
                     El pack de Custom Firmware limpio, ligero y preconfigurado por <strong>GoodmanBCN</strong> para sacar el máximo partido a tu Nintendo Switch con total estabilidad y protección anti-baneo activa desde el primer arranque.
                 </p>
                 <div class="hero-cta-row">
-                    <button class="btn-primary-gold" onclick="openConstructionModal('Pack The Goonies OS CFW')">
+                    <button class="btn-primary-gold" data-i18n="osBtnDl" onclick="openConstructionModal('Pack The Goonies OS CFW')">
                         ⬇️ Descargar Pack The Goonies OS
                     </button>
                     <button class="btn-secondary-dark" onclick="openConstructionModal('The Goonies Pack Builder')">
                         🛠️ The Goonies Pack Builder
                     </button>
-                    <button class="btn-secondary-dark" onclick="switchTab('tutoriales')">
+                    <button class="btn-secondary-dark" data-i18n="osBtnGuide" onclick="switchTab('tutoriales')">
                         📺 Ver Guía de Instalación
                     </button>
                 </div>
@@ -1744,45 +1744,45 @@
             <div class="feature-grid">
                 <div class="feature-card">
                     <div class="feature-icon">🛡️</div>
-                    <h3>Protección Anti-Baneo DNS MITM</h3>
-                    <p>Configuración lista para bloquear telemetría y servidores de Nintendo en emuMMC manteniendo tus servicios homebrew y red local al 100%.</p>
+                    <h3 data-i18n="osF1Title">Protección Anti-Baneo DNS MITM</h3>
+                    <p data-i18n="osF1Desc">Configuración lista para bloquear telemetría y servidores de Nintendo en emuMMC manteniendo tus servicios homebrew y red local al 100%.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
                     <h3>Atmosphère + Hekate + Sys-Patch</h3>
-                    <p>Integración limpia y optimizada para los firmwares más recientes (hasta 23.5.0+), con parches automáticos y arranque rápido sin módulos innecesarios.</p>
+                    <p data-i18n="osF2Desc">Integración limpia y optimizada para los firmwares más recientes (hasta 23.5.0+), con parches automáticos y arranque rápido sin módulos innecesarios.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧰</div>
-                    <h3>Herramientas Esenciales Incluidas</h3>
-                    <p>Incluye DBI en español, The Goonies App 3.0, JKSV para partidas guardadas y soporte completo para mandos Bluetooth y overclock seguro.</p>
+                    <h3 data-i18n="osF3Title">Herramientas Esenciales Incluidas</h3>
+                    <p data-i18n="osF3Desc">Incluye DBI en español, The Goonies App 3.0, JKSV para partidas guardadas y soporte completo para mandos Bluetooth y overclock seguro.</p>
                 </div>
             </div>
 
             <div class="dl-cards-grid">
                 <div class="dl-box">
                     <div class="dl-box-top">
-                        <h3>📦 The Goonies OS — Edición Completa</h3>
+                        <h3 data-i18n="osDl1Title">📦 The Goonies OS — Edición Completa</h3>
                         <span class="dl-version">FW 23.5.0 Ready</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Pack todo-en-uno listo para descomprimir en la raíz de tu tarjeta microSD. Ideal tanto para instalaciones desde cero como para actualizar tu consola.
+                        <span data-i18n="osDl1Desc">Pack todo-en-uno listo para descomprimir en la raíz de tu tarjeta microSD. Ideal tanto para instalaciones desde cero como para actualizar tu consola.</span>
                     </p>
                     <button class="btn-primary-gold" style="justify-content:center;" onclick="openConstructionModal('Pack The Goonies OS — Edición Completa')">
-                        ⬇️ Descargar Pack Completo (.ZIP)
+                        <span data-i18n="osDl1Btn">⬇️ Descargar Pack Completo (.ZIP)</span>
                     </button>
                 </div>
 
                 <div class="dl-box">
                     <div class="dl-box-top">
                         <h3>🛠️ The Goonies Pack Builder</h3>
-                        <span class="dl-version">Personalizable</span>
+                        <span class="dl-version" data-i18n="osDl2Badge">Personalizable</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Construye tu propio pack de magia seleccionando exactamente qué aplicaciones homebrew, módulos sysmodule y overlays deseas incluir en tu SD.
+                        <span data-i18n="osDl2Desc">Construye tu propio pack de magia seleccionando exactamente qué aplicaciones homebrew, módulos sysmodule y overlays deseas incluir en tu SD.</span>
                     </p>
                     <button class="btn-secondary-dark" style="justify-content:center;" onclick="openConstructionModal('The Goonies Pack Builder')">
-                        ⬇️ Descargar Pack Builder
+                        <span data-i18n="osDl2Btn">⬇️ Descargar Pack Builder</span>
                     </button>
                 </div>
 
@@ -1792,10 +1792,10 @@
                         <span class="dl-version">OTA Switch</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Utilidad para actualizar los archivos de The Goonies OS y el firmware directamente sin perder tus juegos, temas ni partidas guardadas.
+                        <span data-i18n="osDl3Desc">Utilidad para actualizar los archivos de The Goonies OS y el firmware directamente sin perder tus juegos, temas ni partidas guardadas.</span>
                     </p>
                     <button class="btn-secondary-dark" style="justify-content:center;" onclick="openConstructionModal('The Goonies OS Updater')">
-                        ⬇️ Descargar Updater
+                        <span data-i18n="osDl3Btn">⬇️ Descargar Updater</span>
                     </button>
                 </div>
             </div>
@@ -1804,20 +1804,20 @@
         <!-- ================= VIEW 3: THE GOONIES APP ================= -->
         <section id="view-app" class="view-section">
             <div class="showcase-hero cyan-accent">
-                <div class="showcase-tag cyan">📱 Homebrew Todo-en-Uno</div>
+                <div class="showcase-tag cyan" data-i18n="appTag">📱 Homebrew Todo-en-Uno</div>
                 <h2>The Goonies App 3.0</h2>
-                <p class="lead">
+                <p class="lead" data-i18n="appLead">
                     La navaja suiza definitiva para Nintendo Switch desarrollada con interfaz nativa Borealis a 60 FPS: instalador de alta velocidad USB/MTP/Red, actualizador del sistema, gestor de partidas, trucos, forwarders y tienda de Ports.
                 </p>
                 <div class="hero-cta-row">
-                    <button class="btn-primary-cyan" onclick="openConstructionModal('The Goonies App 3.0 (.NRO)')">
+                    <button class="btn-primary-cyan" data-i18n="appBtnDl" onclick="openConstructionModal('The Goonies App 3.0 (.NRO)')">
                         ⬇️ Descargar The Goonies App (.NRO)
                     </button>
-                    <button class="btn-secondary-dark" onclick="openConstructionModal('Forwarder The Goonies App (.NSP)')">
+                    <button class="btn-secondary-dark" data-i18n="appBtnFwd" onclick="openConstructionModal('Forwarder The Goonies App (.NSP)')">
                         📲 Descargar Forwarder Menú (.NSP)
                     </button>
                     <button class="btn-secondary-dark" onclick="openVideoModal('nLbyzvg7Zks', 'El TOUR definitivo por THE GOONIES APP en Switch')">
-                        ▶️ Ver Tour en Vídeo
+                        <span data-i18n="appBtnTour">▶️ Ver Tour en Vídeo</span>
                     </button>
                 </div>
             </div>
@@ -1825,18 +1825,18 @@
             <div class="feature-grid">
                 <div class="feature-card">
                     <div class="feature-icon cyan">🚀</div>
-                    <h3>Instalador Turbo Write-Behind</h3>
-                    <p>Instala NSP, NSZ, XCI y XCZ por USB, MTP o red local superponiendo descompresión y escritura en doble búfer para aprovechar la velocidad máxima de tu SD/NAND.</p>
+                    <h3 data-i18n="appF1Title">Instalador Turbo Write-Behind</h3>
+                    <p data-i18n="appF1Desc">Instala NSP, NSZ, XCI y XCZ por USB, MTP o red local superponiendo descompresión y escritura en doble búfer para aprovechar la velocidad máxima de tu SD/NAND.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon cyan">🕹️</div>
                     <h3>The Goonies Ports & Forwarders</h3>
-                    <p>Descarga e instala ports nativos directamente en tu consola y crea accesos directos (Forwarders) en el menú HOME de Switch en segundos sin usar PC.</p>
+                    <p data-i18n="appF2Desc">Descarga e instala ports nativos directamente en tu consola y crea accesos directos (Forwarders) en el menú HOME de Switch en segundos sin usar PC.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon cyan">💾</div>
-                    <h3>Saves, Trucos (Cheats) & OTA</h3>
-                    <p>Haz copias de seguridad de tus partidas guardadas, descarga trucos actualizados para tus títulos instalados y mantén The Goonies OS siempre al día.</p>
+                    <h3 data-i18n="appF3Title">Saves, Trucos (Cheats) & OTA</h3>
+                    <p data-i18n="appF3Desc">Haz copias de seguridad de tus partidas guardadas, descarga trucos actualizados para tus títulos instalados y mantén The Goonies OS siempre al día.</p>
                 </div>
             </div>
 
@@ -1847,36 +1847,36 @@
                         <span class="dl-version">v3.0 • NRO</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Copia el archivo <code>.nro</code> dentro de la carpeta <code>/switch/TheGooniesApp/</code> de tu microSD y ábrelo desde el Homebrew Menu.
+                        <span data-i18n-html="appDl1Desc">Copia el archivo <code>.nro</code> dentro de la carpeta <code>/switch/TheGooniesApp/</code> de tu microSD y ábrelo desde el Homebrew Menu.</span>
                     </p>
                     <button class="btn-primary-cyan" style="justify-content:center;" onclick="openConstructionModal('The Goonies App 3.0 (.NRO)')">
-                        ⬇️ Descargar Aplicación (.NRO)
+                        <span data-i18n="appDl1Btn">⬇️ Descargar Aplicación (.NRO)</span>
                     </button>
                 </div>
 
                 <div class="dl-box">
                     <div class="dl-box-top">
-                        <h3>📲 Forwarder Menú HOME</h3>
+                        <h3 data-i18n="appDl2Title">📲 Forwarder Menú HOME</h3>
                         <span class="dl-version">NSP Forwarder</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Acceso directo para lanzar The Goonies App con toda la memoria RAM (modo Applet Override) directamente desde el menú principal de la Switch.
+                        <span data-i18n="appDl2Desc">Acceso directo para lanzar The Goonies App con toda la memoria RAM (modo Applet Override) directamente desde el menú principal de la Switch.</span>
                     </p>
                     <button class="btn-secondary-dark" style="justify-content:center;" onclick="openConstructionModal('Forwarder Menú HOME (.NSP)')">
-                        ⬇️ Descargar Forwarder (.NSP)
+                        <span data-i18n="appDl2Btn">⬇️ Descargar Forwarder (.NSP)</span>
                     </button>
                 </div>
 
                 <div class="dl-box">
                     <div class="dl-box-top">
-                        <h3>💻 Cliente USB para PC</h3>
+                        <h3 data-i18n="appDl3Title">💻 Cliente USB para PC</h3>
                         <span class="dl-version">Windows / Linux</span>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.88rem; flex:1;">
-                        Envía tus backups NSZ/NSP/XCI desde el ordenador a The Goonies App por cable USB-C a máxima velocidad sin pasar archivos previos a la SD.
+                        <span data-i18n="appDl3Desc">Envía tus backups NSZ/NSP/XCI desde el ordenador a The Goonies App por cable USB-C a máxima velocidad sin pasar archivos previos a la SD.</span>
                     </p>
                     <button class="btn-secondary-dark" style="justify-content:center;" onclick="openConstructionModal('Cliente USB para PC')">
-                        ⬇️ Descargar Cliente USB
+                        <span data-i18n="appDl3Btn">⬇️ Descargar Cliente USB</span>
                     </button>
                 </div>
             </div>
@@ -1888,24 +1888,24 @@
                 <div class="hero-top-row">
                     <div>
                         <div class="showcase-tag" style="background:var(--red-dim); color:#ff7682; border-color:rgba(255,69,84,0.35);">
-                            ▶️ Canal Oficial de YouTube
+                            <span data-i18n="tutTag">▶️ Canal Oficial de YouTube</span>
                         </div>
-                        <h2 style="font-size:1.8rem; margin-bottom:6px;">Tutoriales GoodmanBCN</h2>
+                        <h2 style="font-size:1.8rem; margin-bottom:6px;" data-i18n="tutTitle">Tutoriales GoodmanBCN</h2>
                         <p style="color:var(--text-secondary); font-size:0.94rem;">
-                            Guías paso a paso en español para actualizar tu consola sin perder partidas, instalar The Goonies OS, configurar The Goonies App y solucionar errores comunes.
+                            <span data-i18n="tutSub">Guías paso a paso en español para actualizar tu consola sin perder partidas, instalar The Goonies OS, configurar The Goonies App y solucionar errores comunes.</span>
                         </p>
                     </div>
                     <a href="https://www.youtube.com/@GoodmanBCN?sub_confirmation=1" target="_blank" rel="noopener" class="btn-primary-gold" style="background:var(--red); color:#fff; box-shadow:0 6px 20px rgba(255,69,84,0.35);">
-                        ▶️ Ir al Canal @GoodmanBCN
+                        <span data-i18n="tutBtnChannel">▶️ Ir al Canal @GoodmanBCN</span>
                     </a>
                 </div>
 
                 <div class="quick-pills" id="yt-filter-pills" style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-                    <button class="q-pill active" onclick="filterVideos('ALL', this)">Todos los vídeos</button>
+                    <button class="q-pill active" data-i18n="ytAll" onclick="filterVideos('ALL', this)">Todos los vídeos</button>
                     <button class="q-pill" onclick="filterVideos('app', this)">📱 The Goonies App</button>
                     <button class="q-pill" onclick="filterVideos('os', this)">📦 The Goonies OS</button>
-                    <button class="q-pill" onclick="filterVideos('cfw', this)">🔄 Actualizar CFW & Magia</button>
-                    <button class="q-pill" onclick="filterVideos('guias', this)">✨ Guías & Utilidades</button>
+                    <button class="q-pill" data-i18n="ytCfw" onclick="filterVideos('cfw', this)">🔄 Actualizar CFW & Magia</button>
+                    <button class="q-pill" data-i18n="ytGuides" onclick="filterVideos('guias', this)">✨ Guías & Utilidades</button>
                 </div>
             </div>
 
@@ -1915,7 +1915,7 @@
     </main>
 
     <footer>
-        <p><strong>The Goonies Hub • Biblioteca Switch ES</strong> — Comunidad administrada por <a href="https://www.youtube.com/@GoodmanBCN" target="_blank" rel="noopener">GoodmanBCN</a> • <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener">Unirse a Telegram</a></p>
+        <p data-i18n-html="footerHtml"><strong>The Goonies Hub • Biblioteca Switch ES</strong> — Comunidad administrada por <a href="https://www.youtube.com/@GoodmanBCN" target="_blank" rel="noopener">GoodmanBCN</a> • <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener">Unirse a Telegram</a></p>
     </footer>
 
     <!-- ================= MODAL 1: FICHA DEL JUEGO ================= -->
@@ -1928,13 +1928,13 @@
         <div class="small-dialog">
             <button class="modal-close" onclick="closeConstructionModal()">✕</button>
             <div class="const-icon">🚧</div>
-            <h3 id="const-title">Descarga Directa</h3>
-            <p>En construcción. Entra en nuestra comunidad de Telegram para descargar este archivo.</p>
+            <h3 id="const-title" data-i18n="constTitle">Descarga Directa</h3>
+            <p data-i18n="constSub">En construcción. Entra en nuestra comunidad de Telegram para descargar este archivo.</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
                 <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener" class="btn-primary-gold" onclick="closeConstructionModal()">
-                    ✈️ Entrar a Telegram
+                    <span data-i18n="constBtnTg">✈️ Entrar a Telegram</span>
                 </a>
-                <button class="btn-secondary-dark" onclick="closeConstructionModal()">Cerrar</button>
+                <button class="btn-secondary-dark" data-i18n="closeTitle" onclick="closeConstructionModal()">Cerrar</button>
             </div>
         </div>
     </div>
@@ -1946,8 +1946,8 @@
             <div class="video-dialog-bar">
                 <strong id="video-modal-title" style="color:#fff; font-size:0.95rem;"></strong>
                 <div style="display:flex; gap:10px;">
-                    <a id="video-ext-link" href="#" target="_blank" rel="noopener" class="btn-pill btn-coffee-nav">Abrir en YouTube ↗</a>
-                    <button class="btn-pill btn-secondary-dark" style="padding:7px 14px;" onclick="closeVideoModal()">Cerrar ✕</button>
+                    <a id="video-ext-link" href="#" target="_blank" rel="noopener" class="btn-pill btn-coffee-nav"><span data-i18n="ytOpenExt">Abrir en YouTube ↗</span></a>
+                    <button class="btn-pill btn-secondary-dark" style="padding:7px 14px;" onclick="closeVideoModal()"><span data-i18n="vidClose">Cerrar ✕</span></button>
                 </div>
             </div>
         </div>
@@ -2022,7 +2022,55 @@
                 packTitle: 'Paquete de Descargas',
                 packSub: 'Juego base, actualizaciones y DLCs vinculados en Telegram',
                 tipHtml: '💡 Recomendación <strong>The Goonies</strong>: Descarga todas las partes con <strong>Telegram Desktop</strong>, descomprime con <strong>7-Zip</strong> e instala usando <strong>The Goonies App</strong> o <strong>DBI</strong>.',
-                closeTitle: 'Cerrar'
+                                closeTitle: 'Cerrar',
+                osTag: '🏴‍☠️ Custom Firmware Oficial',
+                osLead: 'El pack de Custom Firmware limpio, ligero y preconfigurado por <strong>GoodmanBCN</strong> para sacar el máximo partido a tu Nintendo Switch con total estabilidad y protección anti-baneo activa desde el primer arranque.',
+                osBtnDl: '⬇️ Descargar Pack The Goonies OS',
+                osBtnGuide: '📺 Ver Guía de Instalación',
+                osF1Title: 'Protección Anti-Baneo DNS MITM',
+                osF1Desc: 'Configuración lista para bloquear telemetría y servidores de Nintendo en emuMMC manteniendo tus servicios homebrew y red local al 100%.',
+                osF2Desc: 'Integración limpia y optimizada para los firmwares más recientes (hasta 23.5.0+), con parches automáticos y arranque rápido sin módulos innecesarios.',
+                osF3Title: 'Herramientas Esenciales Incluidas',
+                osF3Desc: 'Incluye DBI en español, The Goonies App 3.0, JKSV para partidas guardadas y soporte completo para mandos Bluetooth y overclock seguro.',
+                osDl1Title: '📦 The Goonies OS — Edición Completa',
+                osDl1Desc: 'Pack todo-en-uno listo para descomprimir en la raíz de tu tarjeta microSD. Ideal tanto para instalaciones desde cero como para actualizar tu consola.',
+                osDl1Btn: '⬇️ Descargar Pack Completo (.ZIP)',
+                osDl2Badge: 'Personalizable',
+                osDl2Desc: 'Construye tu propio pack de magia seleccionando exactamente qué aplicaciones homebrew, módulos sysmodule y overlays deseas incluir en tu SD.',
+                osDl2Btn: '⬇️ Descargar Pack Builder',
+                osDl3Desc: 'Utilidad para actualizar los archivos de The Goonies OS y el firmware directamente sin perder tus juegos, temas ni partidas guardadas.',
+                osDl3Btn: '⬇️ Descargar Updater',
+                appTag: '📱 Homebrew Todo-en-Uno',
+                appLead: 'La navaja suiza definitiva para Nintendo Switch desarrollada con interfaz nativa Borealis a 60 FPS: instalador de alta velocidad USB/MTP/Red, actualizador del sistema, gestor de partidas, trucos, forwarders y tienda de Ports.',
+                appBtnDl: '⬇️ Descargar The Goonies App (.NRO)',
+                appBtnFwd: '📲 Descargar Forwarder Menú (.NSP)',
+                appBtnTour: '▶️ Ver Tour en Vídeo',
+                appF1Title: 'Instalador Turbo Write-Behind',
+                appF1Desc: 'Instala NSP, NSZ, XCI y XCZ por USB, MTP o red local superponiendo descompresión y escritura en doble búfer para aprovechar la velocidad máxima de tu SD/NAND.',
+                appF2Desc: 'Descarga e instala ports nativos directamente en tu consola y crea accesos directos (Forwarders) en el menú HOME de Switch en segundos sin usar PC.',
+                appF3Title: 'Saves, Trucos (Cheats) & OTA',
+                appF3Desc: 'Haz copias de seguridad de tus partidas guardadas, descarga trucos actualizados para tus títulos instalados y mantén The Goonies OS siempre al día.',
+                appDl1Desc: 'Copia el archivo <code>.nro</code> dentro de la carpeta <code>/switch/TheGooniesApp/</code> de tu microSD y ábrelo desde el Homebrew Menu.',
+                appDl1Btn: '⬇️ Descargar Aplicación (.NRO)',
+                appDl2Title: '📲 Forwarder Menú HOME',
+                appDl2Desc: 'Acceso directo para lanzar The Goonies App con toda la memoria RAM (modo Applet Override) directamente desde el menú principal de la Switch.',
+                appDl2Btn: '⬇️ Descargar Forwarder (.NSP)',
+                appDl3Title: '💻 Cliente USB para PC',
+                appDl3Desc: 'Envía tus backups NSZ/NSP/XCI desde el ordenador a The Goonies App por cable USB-C a máxima velocidad sin pasar archivos previos a la SD.',
+                appDl3Btn: '⬇️ Descargar Cliente USB',
+                tutTag: '▶️ Canal Oficial de YouTube',
+                tutTitle: 'Tutoriales GoodmanBCN',
+                tutSub: 'Guías paso a paso en español para actualizar tu consola sin perder partidas, instalar The Goonies OS, configurar The Goonies App y solucionar errores comunes.',
+                tutBtnChannel: '▶️ Ir al Canal @GoodmanBCN',
+                ytAll: 'Todos los vídeos',
+                ytCfw: '🔄 Actualizar CFW & Magia',
+                ytGuides: '✨ Guías & Utilidades',
+                footerHtml: '<strong>The Goonies Hub • Biblioteca Switch ES</strong> — Comunidad administrada por <a href="https://www.youtube.com/@GoodmanBCN" target="_blank" rel="noopener">GoodmanBCN</a> • <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener">Unirse a Telegram</a>',
+                constTitle: 'Descarga Directa',
+                constSub: 'En construcción. Entra en nuestra comunidad de Telegram para descargar este archivo.',
+                constBtnTg: '✈️ Entrar a Telegram',
+                ytOpenExt: 'Abrir en YouTube ↗',
+                vidClose: 'Cerrar ✕'
             },
             en: {
                 pageTitle: 'The Goonies Switch ES • Official Hub & Catalog',
@@ -2070,7 +2118,55 @@
                 packTitle: 'Download Package',
                 packSub: 'Base game, updates and DLCs linked on Telegram',
                 tipHtml: '💡 <strong>The Goonies</strong> Tip: Download all parts with <strong>Telegram Desktop</strong>, extract with <strong>7-Zip</strong> and install using <strong>The Goonies App</strong> or <strong>DBI</strong>.',
-                closeTitle: 'Close'
+                                closeTitle: 'Close',
+                osTag: '🏴‍☠️ Official Custom Firmware',
+                osLead: 'Clean, lightweight Custom Firmware pack preconfigured by <strong>GoodmanBCN</strong> to get the most out of your Nintendo Switch with full stability and anti-ban protection active from first boot.',
+                osBtnDl: '⬇️ Download The Goonies OS Pack',
+                osBtnGuide: '📺 View Installation Guide',
+                osF1Title: 'DNS MITM Anti-Ban Protection',
+                osF1Desc: 'Preconfigured setup to block Nintendo telemetry and servers on emuMMC while keeping your homebrew services and local network at 100%.',
+                osF2Desc: 'Clean, optimized integration for the latest firmwares (up to 23.5.0+), with automatic patches and fast boot without unnecessary modules.',
+                osF3Title: 'Essential Tools Included',
+                osF3Desc: 'Includes DBI, The Goonies App 3.0, JKSV for game saves, and full support for Bluetooth controllers and safe overclocking.',
+                osDl1Title: '📦 The Goonies OS — Complete Edition',
+                osDl1Desc: 'All-in-one pack ready to extract to the root of your microSD card. Ideal for both clean installs and updating your console.',
+                osDl1Btn: '⬇️ Download Full Pack (.ZIP)',
+                osDl2Badge: 'Customizable',
+                osDl2Desc: 'Build your own CFW pack by choosing exactly which homebrew apps, sysmodules and overlays you want to include on your SD card.',
+                osDl2Btn: '⬇️ Download Pack Builder',
+                osDl3Desc: 'Utility to update The Goonies OS files and firmware directly on your Switch without losing your games, themes or save files.',
+                osDl3Btn: '⬇️ Download Updater',
+                appTag: '📱 All-in-One Homebrew',
+                appLead: 'The ultimate Swiss Army knife for Nintendo Switch built with a native 60 FPS Borealis UI: high-speed USB/MTP/Network installer, system updater, save manager, cheats, forwarders and Ports store.',
+                appBtnDl: '⬇️ Download The Goonies App (.NRO)',
+                appBtnFwd: '📲 Download HOME Forwarder (.NSP)',
+                appBtnTour: '▶️ Watch Video Tour',
+                appF1Title: 'Turbo Write-Behind Installer',
+                appF1Desc: 'Install NSP, NSZ, XCI and XCZ over USB, MTP or local network overlapping decompression and double-buffered writing for maximum SD/NAND speed.',
+                appF2Desc: 'Download and install native ports directly on your console and create HOME menu shortcuts (Forwarders) in seconds without a PC.',
+                appF3Title: 'Saves, Cheats & OTA',
+                appF3Desc: 'Back up your save files, download updated cheats for your installed titles and keep The Goonies OS always up to date.',
+                appDl1Desc: 'Copy the <code>.nro</code> file into <code>/switch/TheGooniesApp/</code> on your microSD card and launch it from the Homebrew Menu.',
+                appDl1Btn: '⬇️ Download App (.NRO)',
+                appDl2Title: '📲 HOME Menu Forwarder',
+                appDl2Desc: 'Shortcut to launch The Goonies App with full RAM access (Applet Override mode) directly from the Switch HOME menu.',
+                appDl2Btn: '⬇️ Download Forwarder (.NSP)',
+                appDl3Title: '💻 PC USB Client',
+                appDl3Desc: 'Send your NSZ/NSP/XCI backups from your computer to The Goonies App over USB-C at maximum speed without copying files to the SD first.',
+                appDl3Btn: '⬇️ Download USB Client',
+                tutTag: '▶️ Official YouTube Channel',
+                tutTitle: 'GoodmanBCN Tutorials',
+                tutSub: 'Step-by-step video guides to update your console without losing saves, install The Goonies OS, configure The Goonies App and troubleshoot common errors.',
+                tutBtnChannel: '▶️ Visit @GoodmanBCN Channel',
+                ytAll: 'All videos',
+                ytCfw: '🔄 Update CFW & Atmosphere',
+                ytGuides: '✨ Guides & Utilities',
+                footerHtml: '<strong>The Goonies Hub • Switch Library</strong> — Community managed by <a href="https://www.youtube.com/@GoodmanBCN" target="_blank" rel="noopener">GoodmanBCN</a> • <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener">Join Telegram</a>',
+                constTitle: 'Direct Download',
+                constSub: 'Under construction. Join our Telegram community to download this file.',
+                constBtnTg: '✈️ Join Telegram',
+                ytOpenExt: 'Open on YouTube ↗',
+                vidClose: 'Close ✕'
             }
         };
 
@@ -2131,6 +2227,8 @@
             if (firstAz) firstAz.textContent = t('azAll');
             const loadBtn = document.querySelector('#load-more-wrap .btn-load-more');
             if (loadBtn) loadBtn.textContent = t('loadMore');
+            document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t(el.dataset.i18nHtml); if (v) el.innerHTML = v; });
         }
 
         // Escape HTML helper
