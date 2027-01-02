@@ -1998,8 +1998,8 @@
                 azAll: 'TODOS',
                 loadMore: 'Mostrar más juegos ↓',
                 resultsCount: (n) => `Mostrando <strong>${n}</strong> publicaciones en el catálogo`,
-                emptyTitle: '${t('emptyTitle')}',
-                emptySub: '${t('emptySub')}',
+                emptyTitle: 'No se encontraron publicaciones',
+                emptySub: 'Prueba con otro término, TitleID o restablece los filtros activos.',
                 badgeBase: 'JUEGO BASE',
                 badgeSw2: 'SWITCH 2',
                 badgeSw2Port: 'SWITCH 2 PORT',
@@ -2007,11 +2007,11 @@
                 badgeUpd: 'ACTUALIZACIÓN',
                 badgeDlc: 'EXPANSIÓN DLC',
                 badgeNew: '✨ NUEVO',
-                viewDetails: '${t('viewDetails')}',
-                copyId: '${t('copyId')}',
+                viewDetails: '👁️ Ver Ficha del Juego',
+                copyId: '📋 Copiar ID',
                 copiedId: '✅ ¡Copiado!',
                 notesTitle: '📌 Notas de la publicación:',
-                openInTg: '${t('openInTg')}',
+                openInTg: '📥 Ir a Telegram',
                 openAllTg: (n) => `✈️ Abrir en Telegram (${n})`,
                 lblConsole: 'Consola',
                 lblGenre: 'Género',
@@ -2021,7 +2021,7 @@
                 lblLang: 'Idiomas',
                 packTitle: 'Paquete de Descargas',
                 packSub: 'Juego base, actualizaciones y DLCs vinculados en Telegram',
-                tipHtml: '${t('tipHtml')}',
+                tipHtml: '💡 Recomendación <strong>The Goonies</strong>: Descarga todas las partes con <strong>Telegram Desktop</strong>, descomprime con <strong>7-Zip</strong> e instala usando <strong>The Goonies App</strong> o <strong>DBI</strong>.',
                 closeTitle: 'Cerrar'
             },
             en: {
@@ -2357,7 +2357,7 @@
                             <span class="spec-size">${esc(g.size)}</span>
                         </div>
                         <button type="button" class="btn-card-ficha">
-                            👁️ Ver Ficha del Juego
+                            ${t('viewDetails')}
                         </button>
                     </div>
                 </div>
@@ -2380,8 +2380,8 @@
                 grid.innerHTML = `
                     <div style="grid-column:1/-1; text-align:center; padding:60px 20px; background:var(--card-bg); border-radius:16px; border:1px solid var(--border);">
                         <div style="font-size:2.4rem; margin-bottom:10px;">🔎</div>
-                        <h3 style="color:#fff; margin-bottom:6px;">No se encontraron publicaciones</h3>
-                        <p style="color:var(--text-secondary); font-size:0.9rem;">Prueba con otro término, TitleID o restablece los filtros activos.</p>
+                        <h3 style="color:#fff; margin-bottom:6px;">${t('emptyTitle')}</h3>
+                        <p style="color:var(--text-secondary); font-size:0.9rem;">${t('emptySub')}</p>
                     </div>`;
                 loadWrap.style.display = 'none';
                 return;
@@ -2420,7 +2420,7 @@
                 <div class="tid-bar">
                     <span>Title ID:</span>
                     <code class="tid-code">${esc(g.tid)}</code>
-                    <button type="button" class="btn-copy-tid" onclick="copyTid('${esc(g.tid)}', this)">📋 Copiar ID</button>
+                    <button type="button" class="btn-copy-tid" onclick="copyTid('${esc(g.tid)}', this)">${t('copyId')}</button>
                 </div>
             ` : '';
 
@@ -2444,7 +2444,7 @@ ${esc(g.notes)}</div>
                         <div class="row-sub">${esc(f.meta)} • <strong>${esc(f.size)}</strong></div>
                     </div>
                     <a href="${esc(g.url)}" target="_blank" rel="noopener" class="btn-row-tg" onclick="trackTg('${esc(g.title)}')">
-                        📥 Ir a Telegram
+                        ${t('openInTg')}
                     </a>
                 </div>
             `).join('');
@@ -2522,7 +2522,7 @@ ${esc(g.notes)}</div>
                     </div>
 
                     <div class="goonies-tip">
-                        💡 Recomendación <strong>The Goonies</strong>: Descarga todas las partes con <strong>Telegram Desktop</strong>, descomprime con <strong>7-Zip</strong> e instala usando <strong>The Goonies App</strong> o <strong>DBI</strong>.
+                        ${t('tipHtml')}
                     </div>
                 </div>
             `;
