@@ -198,6 +198,37 @@
             gap: 10px;
         }
 
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn:hover { color: #fff; }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: #141000;
+            box-shadow: 0 0 12px rgba(255, 200, 61, 0.35);
+        }
+
         .btn-pill {
             display: inline-flex;
             align-items: center;
@@ -1612,10 +1643,14 @@
             </div>
 
             <div class="nav-actions">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                </div>
                 <a href="https://t.me/+4xc56RbThMg2YjVk" target="_blank" rel="noopener" class="btn-pill btn-tg-nav" onclick="if(typeof gtag==='function')gtag('event','click_grupo_telegram');">
                     ✈️ Telegram
                 </a>
-                <a href="https://ko-fi.com/goodmanbcn" target="_blank" rel="noopener" class="btn-pill btn-coffee-nav">
+                <a href="https://ko-fi.com/goodmanbcn" target="_blank" rel="noopener" class="btn-pill btn-coffee-nav" id="nav-support-btn">
                     ☕ Apoyar
                 </a>
             </div>
@@ -1935,8 +1970,168 @@
             sort: 'date_desc',
             search: '',
             filtered: [],
-            visibleCount: PAGE_SIZE
+            visibleCount: PAGE_SIZE,
+            lang: localStorage.getItem('goonies_lang') || 'es',
+            openGameId: null
         };
+
+        const I18N = {
+            es: {
+                pageTitle: 'The Goonies Switch ES • Catálogo y Hub Oficial',
+                navCatalog: '🎮 Catálogo',
+                navTutorials: '📺 Tutoriales',
+                navSupport: '☕ Apoyar',
+                heroTitle: 'Biblioteca de Juegos <span>The Goonies</span>',
+                heroSub: 'Catálogo completo actualizado automáticamente desde nuestra comunidad de Telegram Switch ES',
+                searchPh: 'Buscar por título, género, editor o TitleID (0100...)...',
+                qAll: '🔥 Todos',
+                qNew: '✨ Novedades',
+                qMod: '🛠️ Mods & Packs',
+                qUpd: '🔄 Con Update',
+                qDlc: '🧩 Con DLC',
+                genreAll: 'Todos los géneros',
+                fmtAll: 'Formato: Todos',
+                sortDate: 'Orden: Más recientes',
+                sortAz: 'Orden: A – Z',
+                sortSizeDesc: 'Orden: Mayor tamaño',
+                sortSizeAsc: 'Orden: Menor tamaño',
+                azAll: 'TODOS',
+                loadMore: 'Mostrar más juegos ↓',
+                resultsCount: (n) => `Mostrando <strong>${n}</strong> publicaciones en el catálogo`,
+                emptyTitle: '${t('emptyTitle')}',
+                emptySub: '${t('emptySub')}',
+                badgeBase: 'JUEGO BASE',
+                badgeSw2: 'SWITCH 2',
+                badgeSw2Port: 'SWITCH 2 PORT',
+                badgeMod: 'MOD / PACK',
+                badgeUpd: 'ACTUALIZACIÓN',
+                badgeDlc: 'EXPANSIÓN DLC',
+                badgeNew: '✨ NUEVO',
+                viewDetails: '${t('viewDetails')}',
+                copyId: '${t('copyId')}',
+                copiedId: '✅ ¡Copiado!',
+                notesTitle: '📌 Notas de la publicación:',
+                openInTg: '${t('openInTg')}',
+                openAllTg: (n) => `✈️ Abrir en Telegram (${n})`,
+                lblConsole: 'Consola',
+                lblGenre: 'Género',
+                lblPub: 'Editor / Estudio',
+                lblRel: 'Lanzamiento',
+                lblFw: 'Firmware Mínimo',
+                lblLang: 'Idiomas',
+                packTitle: 'Paquete de Descargas',
+                packSub: 'Juego base, actualizaciones y DLCs vinculados en Telegram',
+                tipHtml: '${t('tipHtml')}',
+                closeTitle: 'Cerrar'
+            },
+            en: {
+                pageTitle: 'The Goonies Switch ES • Official Hub & Catalog',
+                navCatalog: '🎮 Catalog',
+                navTutorials: '📺 Tutorials',
+                navSupport: '☕ Support',
+                heroTitle: 'Game Library <span>The Goonies</span>',
+                heroSub: 'Full catalog automatically updated from our Switch ES Telegram community',
+                searchPh: 'Search by title, genre, publisher or TitleID (0100...)...',
+                qAll: '🔥 All',
+                qNew: '✨ Latest',
+                qMod: '🛠️ Mods & Packs',
+                qUpd: '🔄 With Update',
+                qDlc: '🧩 With DLC',
+                genreAll: 'All genres',
+                fmtAll: 'Format: All',
+                sortDate: 'Sort: Latest',
+                sortAz: 'Sort: A – Z',
+                sortSizeDesc: 'Sort: Largest size',
+                sortSizeAsc: 'Sort: Smallest size',
+                azAll: 'ALL',
+                loadMore: 'Show more games ↓',
+                resultsCount: (n) => `Showing <strong>${n}</strong> releases in the catalog`,
+                emptyTitle: 'No releases found',
+                emptySub: 'Try another search term, TitleID or reset active filters.',
+                badgeBase: 'BASE GAME',
+                badgeSw2: 'SWITCH 2',
+                badgeSw2Port: 'SWITCH 2 PORT',
+                badgeMod: 'MOD / PACK',
+                badgeUpd: 'UPDATE',
+                badgeDlc: 'DLC EXPANSION',
+                badgeNew: '✨ NEW',
+                viewDetails: '👁️ View Game Details',
+                copyId: '📋 Copy ID',
+                copiedId: '✅ Copied!',
+                notesTitle: '📌 Release notes:',
+                openInTg: '📥 Open in Telegram',
+                openAllTg: (n) => `✈️ Open in Telegram (${n})`,
+                lblConsole: 'Platform',
+                lblGenre: 'Genre',
+                lblPub: 'Publisher / Studio',
+                lblRel: 'Release Date',
+                lblFw: 'Minimum Firmware',
+                lblLang: 'Languages',
+                packTitle: 'Download Package',
+                packSub: 'Base game, updates and DLCs linked on Telegram',
+                tipHtml: '💡 <strong>The Goonies</strong> Tip: Download all parts with <strong>Telegram Desktop</strong>, extract with <strong>7-Zip</strong> and install using <strong>The Goonies App</strong> or <strong>DBI</strong>.',
+                closeTitle: 'Close'
+            }
+        };
+
+        function t(key) {
+            const dict = I18N[state.lang] || I18N.es;
+            return dict[key] !== undefined ? dict[key] : (I18N.es[key] || key);
+        }
+
+        function setLang(lang) {
+            if (!I18N[lang]) return;
+            state.lang = lang;
+            localStorage.setItem('goonies_lang', lang);
+            applyLanguageUI();
+            renderCatalogGrid(true);
+            if (state.openGameId && document.getElementById('game-modal').classList.contains('open')) {
+                openGameModal(state.openGameId);
+            }
+        }
+
+        function applyLanguageUI() {
+            document.documentElement.lang = state.lang;
+            document.title = t('pageTitle');
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.lang === state.lang);
+            });
+            const catTab = document.querySelector('.nav-tab[data-tab="catalogo"]');
+            if (catTab) {
+                const cnt = document.getElementById('nav-total-badge')?.textContent || '0';
+                catTab.innerHTML = `${t('navCatalog')} <span class="nav-count" id="nav-total-badge">${cnt}</span>`;
+            }
+            const tutTab = document.querySelector('.nav-tab[data-tab="tutoriales"]');
+            if (tutTab) tutTab.textContent = t('navTutorials');
+            const supBtn = document.getElementById('nav-support-btn');
+            if (supBtn) supBtn.textContent = t('navSupport');
+            const h1 = document.querySelector('.hero-heading h1');
+            if (h1) h1.innerHTML = t('heroTitle');
+            const hp = document.querySelector('.hero-heading p');
+            if (hp) hp.textContent = t('heroSub');
+            const sInput = document.getElementById('search-input');
+            if (sInput) sInput.placeholder = t('searchPh');
+            const qMap = { ALL: 'qAll', NEW: 'qNew', MOD: 'qMod', UPD: 'qUpd', DLC: 'qDlc' };
+            Object.entries(qMap).forEach(([q, k]) => {
+                const btn = document.querySelector(`#quick-pills .q-pill[data-q="${q}"]`);
+                if (btn) btn.textContent = t(k);
+            });
+            const gOpt0 = document.querySelector('#genre-select option[value=""]');
+            if (gOpt0) gOpt0.textContent = t('genreAll');
+            const fOpt0 = document.querySelector('#format-select option[value=""]');
+            if (fOpt0) fOpt0.textContent = t('fmtAll');
+            const sOpts = document.querySelectorAll('#sort-select option');
+            if (sOpts.length >= 4) {
+                sOpts[0].textContent = t('sortDate');
+                sOpts[1].textContent = t('sortAz');
+                sOpts[2].textContent = t('sortSizeDesc');
+                sOpts[3].textContent = t('sortSizeAsc');
+            }
+            const firstAz = document.querySelector('#az-bar .az-btn');
+            if (firstAz) firstAz.textContent = t('azAll');
+            const loadBtn = document.querySelector('#load-more-wrap .btn-load-more');
+            if (loadBtn) loadBtn.textContent = t('loadMore');
+        }
 
         // Escape HTML helper
         function esc(str) {
@@ -2105,12 +2300,12 @@
         }
 
         function getBadgeInfo(cat) {
-            if (cat === 'SW2_NATIVE') return { cls: 'badge-sw2-native', txt: 'SWITCH 2' };
-            if (cat === 'SWITCH2') return { cls: 'badge-sw2', txt: 'SWITCH 2 PORT' };
-            if (cat === 'MOD') return { cls: 'badge-mod', txt: 'MOD / PACK' };
-            if (cat === 'UPDATE') return { cls: 'badge-upd', txt: 'ACTUALIZACIÓN' };
-            if (cat === 'DLC') return { cls: 'badge-dlc', txt: 'EXPANSIÓN DLC' };
-            return { cls: 'badge-base', txt: 'JUEGO BASE' };
+            if (cat === 'SW2_NATIVE') return { cls: 'badge-sw2-native', txt: t('badgeSw2') };
+            if (cat === 'SWITCH2') return { cls: 'badge-sw2', txt: t('badgeSw2Port') };
+            if (cat === 'MOD') return { cls: 'badge-mod', txt: t('badgeMod') };
+            if (cat === 'UPDATE') return { cls: 'badge-upd', txt: t('badgeUpd') };
+            if (cat === 'DLC') return { cls: 'badge-dlc', txt: t('badgeDlc') };
+            return { cls: 'badge-base', txt: t('badgeBase') };
         }
 
         function buildCardElement(g) {
@@ -2121,7 +2316,7 @@
             const bInfo = getBadgeInfo(g.cat);
             const isNew = NEWEST_IDS.has(g.id);
             const trBadge = isNew
-                ? `<span class="stage-badge-tr is-new">✨ NUEVO</span>`
+                ? `<span class="stage-badge-tr is-new">${t('badgeNew')}</span>`
                 : (g.fw && g.fw !== '-' ? `<span class="stage-badge-tr">FW ${esc(g.fw)}</span>` : '');
 
             const mediaInner = g.banner
@@ -2175,7 +2370,7 @@
             const counter = document.getElementById('results-counter');
             const loadWrap = document.getElementById('load-more-wrap');
 
-            counter.innerHTML = `Mostrando <strong>${state.filtered.length}</strong> publicaciones en el catálogo`;
+            counter.innerHTML = t('resultsCount')(state.filtered.length);
 
             if (reset) {
                 grid.innerHTML = '';
@@ -2210,6 +2405,7 @@
         function openGameModal(id) {
             const g = CATALOG_BY_ID.get(String(id));
             if (!g) return;
+            state.openGameId = String(id);
 
             if (typeof gtag === 'function') {
                 gtag('event', 'click_imagen', { 'juego_titulo': g.title });
@@ -2218,7 +2414,7 @@
             const heroBg = g.banner || g.image;
             const avatarSrc = g.icon || g.image;
             const bInfo = getBadgeInfo(g.cat);
-            const pubDate = g.date ? new Date(g.date).toLocaleDateString('es-ES') : '-';
+            const pubDate = g.date ? new Date(g.date).toLocaleDateString(state.lang === 'en' ? 'en-US' : 'es-ES') : '-';
 
             const tidBlock = g.tid ? `
                 <div class="tid-bar">
@@ -2229,7 +2425,7 @@
             ` : '';
 
             const notesBlock = g.notes ? `
-                <div class="notes-alert"><strong>📌 Notas de la publicación:</strong>
+                <div class="notes-alert"><strong>${t('notesTitle')}</strong>
 ${esc(g.notes)}</div>
             ` : '';
 
@@ -2255,7 +2451,7 @@ ${esc(g.notes)}</div>
 
             const dialog = document.getElementById('ficha-content');
             dialog.innerHTML = `
-                <button class="modal-close" onclick="closeGameModal()" title="Cerrar">✕</button>
+                <button class="modal-close" onclick="closeGameModal()" title="${t('closeTitle')}">✕</button>
                 <div class="ficha-hero">
                     <div class="ficha-hero-bg" style="background-image:url('${heroBg}')"></div>
                 </div>
@@ -2276,27 +2472,27 @@ ${esc(g.notes)}</div>
                 <div class="ficha-body">
                     <div class="meta-grid">
                         <div class="meta-item">
-                            <span class="lbl">Consola</span>
+                            <span class="lbl">${t('lblConsole')}</span>
                             <span class="val accent">${g.cat === 'SW2_NATIVE' ? 'Nintendo Switch 2' : (g.cat === 'SWITCH2' ? 'Switch 2 (Port SW1)' : 'Nintendo Switch')}</span>
                         </div>
                         <div class="meta-item">
-                            <span class="lbl">Género</span>
+                            <span class="lbl">${t('lblGenre')}</span>
                             <span class="val">${esc((g.genres || []).join(', '))}</span>
                         </div>
                         <div class="meta-item">
-                            <span class="lbl">Editor / Estudio</span>
+                            <span class="lbl">${t('lblPub')}</span>
                             <span class="val">${esc(g.pub)}</span>
                         </div>
                         <div class="meta-item">
-                            <span class="lbl">Lanzamiento</span>
+                            <span class="lbl">${t('lblRel')}</span>
                             <span class="val">${esc(g.rel)}</span>
                         </div>
                         <div class="meta-item">
-                            <span class="lbl">Firmware Mínimo</span>
+                            <span class="lbl">${t('lblFw')}</span>
                             <span class="val">${esc(g.fw)}</span>
                         </div>
                         <div class="meta-item">
-                            <span class="lbl">Idiomas</span>
+                            <span class="lbl">${t('lblLang')}</span>
                             <span class="val">${esc(g.lang)}</span>
                         </div>
                     </div>
@@ -2309,14 +2505,14 @@ ${esc(g.notes)}</div>
                             <div class="pack-header-left">
                                 <div class="pack-icon">📦</div>
                                 <div class="pack-title-grp">
-                                    <h3>Paquete de Descargas</h3>
-                                    <p>Juego base, actualizaciones y DLCs vinculados en Telegram</p>
+                                    <h3>${t('packTitle')}</h3>
+                                    <p>${t('packSub')}</p>
                                 </div>
                             </div>
                             <div class="pack-header-right">
                                 ${summaryPills}
                                 <a href="${esc(g.url)}" target="_blank" rel="noopener" class="btn-tg-all" onclick="trackTg('${esc(g.title)}')">
-                                    ✈️ Abrir en Telegram (${(g.files || []).length})
+                                    ${t('openAllTg')((g.files || []).length)}
                                 </a>
                             </div>
                         </div>
@@ -2345,7 +2541,7 @@ ${esc(g.notes)}</div>
                 navigator.clipboard.writeText(tid);
             }
             const orig = btn.textContent;
-            btn.textContent = '✅ ¡Copiado!';
+            btn.textContent = t('copiedId');
             btn.style.borderColor = 'var(--gold)';
             btn.style.color = 'var(--gold)';
             setTimeout(() => {
@@ -2443,6 +2639,7 @@ ${esc(g.notes)}</div>
 
         // Boot
         initControls();
+        applyLanguageUI();
         applyCatalogFilters();
         renderVideos('ALL');
     </script>
